@@ -15,12 +15,12 @@ public class ClientSecurityRuleDocumentFilter(IClientSecurityRuleInfoSource sour
 
     private OpenApiSchema BuildSchema()
     {
-        var ruleNames = source.GetInfos().Select(info => info.Rule.Name).OrderBy(v => v).ToArray();
+        var ruleNames = source.Rules.Select(info => info.Key.Name).OrderBy(v => v).ToArray();
 
         var schema = new OpenApiSchema
         {
             Type = JsonSchemaType.Integer,
-            Enum = Enumerable.Range(0, ruleNames.Length).Select(JsonNode (v) => JsonValue.Create(v)).ToList(),
+            Enum = [.. Enumerable.Range(0, ruleNames.Length).Select(JsonNode (v) => JsonValue.Create(v))],
         };
 
         var apiNames = new JsonArray();
